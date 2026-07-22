@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+background:url("bg.png") no-repeat center center;
+background-size:cover;
+overflow:hidden;
+position:relative;
+}
+
+body::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.25);
+backdrop-filter:blur(3px);
+}
+
+.card{
+position:relative;
+width:90%;
+max-width:420px;
+padding:40px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.2);
+border-radius:30px;
+text-align:center;
+color:white;
+box-shadow:0 0 30px rgba(255,20,147,.45);
+z-index:2;
+}
+
+h1{
+font-size:34px;
+margin-bottom:20px;
+text-shadow:0 0 12px hotpink;
+}
+
+#typing{
+font-size:18px;
+line-height:30px;
+min-height:170px;
+margin-bottom:25px;
+white-space:pre-line;
+}
+
+button{
+width:100%;
+height:52px;
+border:none;
+border-radius:30px;
+background:#ff2d75;
+color:#fff;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #ff2d75;
+}
+
+.heart{
+position:absolute;
+color:#ff8ec7;
+animation:float linear infinite;
+user-select:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>❤️ I Love You ❤️</h1>
+
+<div id="typing"></div>
+
+<button onclick="showLove()">Forever ❤️</button>
+
+</div>
+
+<script>
+
+const message =
+`Thank you for saying YES ❤️
+
+You are very special to me.
+
+May your life always be filled with happiness, smiles and beautiful memories. 💖`;
+
+let i = 0;
+
+function typeText(){
+if(i < message.length){
+document.getElementById("typing").innerHTML += message.charAt(i);
+i++;
+setTimeout(typeText,40);
+}
+}
+
+typeText();
+
+function showLove(){
+alert("❤️ Thank You ❤️");
+}
+
+for(let j=0;j<40;j++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+heart.style.animationDuration=(4+Math.random()*5)+"s";
+heart.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
